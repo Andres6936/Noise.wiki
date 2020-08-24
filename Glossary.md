@@ -175,3 +175,71 @@ Ken Perlin invented Perlin noise in ~1983. Because his invention is used everywh
 
 See also: Lacunarity, Persistence
 
+## Persistence
+
+A multiplier that determines how quickly the amplitudes diminish for each successive octave in a Perlin-noise function.
+
+The amplitude of each successive octave is equal to the product of the previous octave's amplitude and the persistence value. Increasing the persistence produces "rougher" Perlin noise.
+
+The following graphs show the outputs of five-octave Perlin-noise functions n(x) with persistence values of 3/4, 1/2, and 1/4. In these graphs, p refers to persistence.
+
+![](http://libnoise.sourceforge.net/glossary/images/persistence34.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/persistence24.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/persistence14.png)
+
+A similar property to persistence is lacunarity, which modifies the octaves' frequencies in a similar way.
+
+## Seed
+
+A value that changes the output of a coherent-noise function.
+
+Seeds in coherent-noise functions are used in the same way as seeds in standard random-number generators. By changing the seed of a coherent-noise function, you change its output values; however, that function's frequency and amplitude are not altered.
+
+## Selector module
+
+A noise module that uses the output value from a control module to specify how to combine the output values from its source modules.
+
+Examples of selector modules include:
+
+- noise::module::Blend — Outputs a value that is linearly interpolated between the output values from two source modules; the interpolation 
+ weight is determined by the output value from the control module.
+- noise::module::Select — Outputs the value selected from one of two source modules chosen by the output value from a control module.
+
+The following image demonstrates the noise::module::Select noise module, a type of selector module. The noise module at the bottom of this image is used as the control module.
+
+![](http://libnoise.sourceforge.net/glossary/images/moduleselect.png)
+
+## Solid noise
+
+A common term for three-dimensional coherent noise.
+
+Solid noise is often used as three-dimensional procedural textures. This is because one can "carve out" modeled objects from solid noise, like a sculptor carving a statue from marble. Because each point in three-dimensional space has its own coherent-noise value, the resulting texture does not have any warps or creases. An interesting consequence of this property is that if one cuts a piece out of the object, the texture inside of that object will mesh perfectly with the texture on the outside of the object.
+
+The following image shows an object that has a solid noise texture. Note that the texture does not warp anywhere on the object; it is uniform throughout the object. It would be very difficult to produce a non-warping two-dimensional texture map for this object.
+
+![](http://libnoise.sourceforge.net/glossary/images/solidnoise.png)
+
+## Source module
+
+A noise module that is used as a source of output values for another noise module.
+
+For example, the noise module noise::module::Add outputs the sum of the two source modules connected to it.
+
+Each source module may also be connected to other source modules, and so on.
+
+## Transformer module
+
+A noise module that applies a transformation to the coordinates of the input value before retrieving the output value from the source module.
+
+Examples of transformer modules include:
+
+- noise::module::RotatePoint — Rotates the coordinates of the input value around the origin before retrieving the output value from the 
+ source module.
+- noise::module::ScalePoint — Multiplies each coordinate of the input value by a constant value before retrieving the output value from the 
+ source module.
+
+The following image demonstrates the noise::module::RotatePoint noise module, a type of transformer module.
+
+![](http://libnoise.sourceforge.net/glossary/images/modulerotatepoint.png)
