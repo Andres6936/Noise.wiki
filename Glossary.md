@@ -93,3 +93,85 @@ A multiplier that determines how quickly the frequency increases for each succes
 The frequency of each successive octave is equal to the product of the previous octave's frequency and the lacunarity value.
 
 A similar property to lacunarity is persistence, which modifies the octaves' amplitudes in a similar way.
+
+## Modifier module
+
+A noise module that mathematically modifies the output value from a source module.
+
+Examples of modifier modules include:
+
+- noise::module::Curve — Maps the output value from the source module onto an arbitrary function curve.
+- noise::module::Invert — Inverts the output value from the source module.
+
+The following image demonstrates the noise::module::Invert noise module, a type of modifier module.
+
+![](http://libnoise.sourceforge.net/glossary/images/moduleinvert.png)
+
+## Noise Module
+
+In libnoise, an object that calculates and outputs a value given a three-dimensional input value.
+
+All noise modules are instantiations of classes derived from the base class noise::module::Module.
+
+Each noise module class uses a specific method to calculate an output value. Some of these methods include:
+
+- Calculating a value using a coherent-noise function or some other mathematical function.
+- Changing the output value from another noise module in various ways.
+- Combining the output values from two noise modules in various ways.
+
+Noise modules can be chained together in near-infinite ways like LEGO® bricks.
+
+libnoise has several types of noise modules:
+
+- Combiner module
+- Generator module
+- Modifier module
+- Selector module
+- Transformer module
+
+See also: Source module, Control module
+
+## Octave
+
+One of the coherent-noise functions in a series of coherent-noise functions that are added together to form Perlin noise.
+
+These coherent-noise functions are called octaves because each octave has, by default, double the frequency of the previous octave. Musical tones have this property as well; a musical C tone that is one octave higher than the previous C tone has double the frequency.
+
+The number of octaves control the amount of detail of Perlin noise. Adding more octaves increases the detail of Perlin noise, with the added drawback of increasing the calculation time.
+
+The following graphs show the outputs of one-dimensional Perlin-noise functions n(x) with 1, 2, 4, and 8 octaves. In these graphs, o refers to the octave count.
+
+![](http://libnoise.sourceforge.net/glossary/images/octave1.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/octave2.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/octave4.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/octave8.png)
+
+## Perlin noise
+
+A type of coherent noise that is the sum of several coherent-noise functions of ever-increasing frequencies and ever-decreasing amplitudes.
+
+The following graphs show the outputs of several one-dimensional coherent-noise functions n(x). Each graph shows a function with double the frequency and one-half the amplitude of the function from the previous graph. In these graphs, f refers to frequency and a refers to amplitude.
+
+![](http://libnoise.sourceforge.net/glossary/images/perlin1.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/perlin2.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/perlin3.png)
+
+![](http://libnoise.sourceforge.net/glossary/images/perlin4.png)
+
+The sum of these coherent-noise functions result in Perlin noise.
+
+![](http://libnoise.sourceforge.net/glossary/images/perlin.png)
+
+Each coherent-noise function that is part of a Perlin-noise function is called an octave. These functions are called octaves because each function has, by default, double the frequency of the previous function; musical tones have this property as well. Perlin noise generated with more octaves produce more detailed coherent noise, at a cost of additional calculation time.
+
+Perlin noise is fractal in nature; a zoomed-in section of Perlin noise tends to look like the original section. Natural objects also have this property; for example, a twig from a tree resembles a branch of the tree, which in turn resembles the original tree. Because of this property, Perlin noise is ideal for generating natural, self-similar textures such as granite, wood, marble, and clouds. It is also ideal for generating realistic terrain.
+
+Ken Perlin invented Perlin noise in ~1983. Because his invention is used everywhere in the special-effects industry, he won an Academy Award®.
+
+See also: Lacunarity, Persistence
+
