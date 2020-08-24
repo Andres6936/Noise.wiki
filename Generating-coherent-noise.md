@@ -111,3 +111,51 @@ The creasing artifacts in this bump-map texture are even more visible. This line
 
 To correct this flaw, two changes need to be made to this coherent-noise function. These changes are described in the next section.
 
+# Improving the linear coherent-noise function
+
+The linear coherent-noise function (using linear interpolation) produces poor-quality textures because of the creasing artifacts. These artifacts can be removed by using a better interpolation function.
+
+## Improved interpolation functions
+
+Using a non-linear interpolation function will remove the discontinuities from the deriviative of the coherent-noise function. This can be done by mapping the weight to an S-curve. An S-curve is a function that generates a smooth S-shaped symmertic curve between 0 and 1. A cubic S-curve has the formula s(x) = -2x3 + 3x2.
+
+The following graph shows the output of a cubic S-curve function:
+
+![](http://libnoise.sourceforge.net/noisegen/images/scurve3.png)
+
+To add the cubic S-curve to the coherent-noise function, modify the function as follows:
+
+```cxx
+double CoherentNoise (double x)
+{
+  int intX = (int)(floor (x));
+  double n0 = IntegerNoise (intX);
+  double n1 = IntegerNoise (intX + 1);
+  double weight = x - floor (x);
+  // double noise = lerp (n0, n1, weight);
+  double noise = lerp (n0, n1, SCurve (weight));
+  return noise;
+}
+```
+
+(Note that after applying the S-curve to the weight, the range of weight values do not change; they remain between 0 and 1.)
+
+Definition note: For the rest of this page, the term cubic coherent-noise function refers to a coherent-noise function that uses a cubic S-curve.
+
+The following graph shows the output of a one-dimensional cubic coherent-noise function n(x) next to the graph of a one-dimensional linear function n(x) for comparison:
+
+###### Cubic
+
+![](http://libnoise.sourceforge.net/noisegen/images/coherentnoise3.png)
+
+###### Linear
+
+![](http://libnoise.sourceforge.net/noisegen/images/coherentnoise.png)
+
+This graph does not appear to differ much from the graph of a linear coherent-noise function. However, when two- and three-dimensional versions of this function are used to generate two- and three-dimensional noise textures, the improvement is apparent:
+
+![](http://libnoise.sourceforge.net/noisegen/images/textures/cubiccoherentnoise2d.png)
+
+![](http://libnoise.sourceforge.net/noisegen/images/textures/cubiccoherentnoise3d.png)
+
+The creasing artifacts are now gone. However, a bump-map texture tells a different story:
